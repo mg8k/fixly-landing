@@ -3,242 +3,267 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Fixly | Home services in Qatar</title>
+    <title>Fixly | One app for every home fix in Qatar</title>
     <meta
       name="description"
-      content="Fixly is the on-demand home services app for Qatar. Book AC, cleaning, plumbing, electrical and more from verified local providers, then track the job from request to payment."
+      content="Fixly is one app for every home fix in Qatar. Verified technicians, upfront prices, live tracking and emergency SOS, with every job guaranteed."
     />
+    <meta name="theme-color" content="#1f1430" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Manrope:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="styles.css" />
-    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="assets/favicon.png" type="image/png" />
   </head>
   <body>
     <header class="site-header">
-      <a class="logo" href="#" aria-label="Fixly home">
-        <img src="assets/logo.svg" alt="Fixly" width="88" height="28" />
-      </a>
-      <nav class="nav" aria-label="Primary">
-        <a href="#about">About</a>
-        <a href="#app">App</a>
-        <a href="#how">How it works</a>
-        <a href="#services">Services</a>
-        <a href="#why">Why Fixly</a>
-      </nav>
+      <div class="header-inner">
+        <a class="logo" href="#top" aria-label="Fixly home">
+          <img class="logo-light" src="assets/fixly-logo-white.png" alt="Fixly" width="69" height="40" />
+          <img class="logo-dark" src="assets/fixly-logo-purple.png" alt="" width="69" height="40" aria-hidden="true" />
+        </a>
+        <nav class="nav" aria-label="Primary">
+          <a href="#how">How it works</a>
+          <a href="#why">Why Fixly</a>
+          <a href="#technicians">For technicians</a>
+        </nav>
+      </div>
     </header>
 
-    <main>
+    <main id="top">
       <section class="hero" aria-labelledby="hero-title">
-        <div class="hero-bg" aria-hidden="true"></div>
-        <div class="hero-content">
-          <img class="hero-logo" src="assets/logo-white.svg" alt="Fixly" width="220" height="70" />
-          <h1 id="hero-title">Home services done the simple way.</h1>
-          <p class="hero-lead">
-            Book verified providers across Qatar, track the job live, and get
-            work Fixly stands behind.
-          </p>
-          <div class="hero-cta">
-            <a class="btn" href="#app">See the app</a>
-            <a class="btn btn-ghost" href="#how">See how it works</a>
+        <div class="hero-glow" aria-hidden="true"></div>
+        <div class="hero-grid" aria-hidden="true"></div>
+        <div class="hero-inner">
+          <div class="hero-copy">
+            <p class="pill"><span class="pill-dot"></span>Launching in Doha, Qatar</p>
+            <h1 id="hero-title">One app for every <span class="accent">home fix.</span></h1>
+            <p class="hero-lead">
+              Verified technicians. Upfront prices. Help when you need it.
+              Book AC, plumbing, electrical and more in one step, track the
+              technician live, and every job is guaranteed by Fixly.
+            </p>
+            <div class="hero-cta">
+              <a class="btn btn-gold" href="#how">See how it works</a>
+              <a class="btn btn-ghost" href="#why">Why Fixly</a>
+            </div>
+            <ul class="hero-trust">
+              <li><span class="check" aria-hidden="true"></span>ID-checked pros</li>
+              <li><span class="check" aria-hidden="true"></span>Price before you book</li>
+              <li><span class="check" aria-hidden="true"></span>Fixly guarantee</li>
+            </ul>
+          </div>
+          <div class="hero-visual">
+            <img
+              class="hero-phones"
+              src="assets/deck/hero-phones.png"
+              alt="Fixly app screens: service details, home and live tracking"
+              width="1200"
+              height="1062"
+            />
+            <div class="float-card float-eta">
+              <span class="float-label">Estimated arrival</span>
+              <strong>8 mins</strong>
+            </div>
+            <div class="float-card float-rating">
+              <span class="star" aria-hidden="true">★</span>
+              <div>
+                <strong>4.8</strong>
+                <span class="float-label">Verified pro</span>
+              </div>
+            </div>
+            <div class="float-card float-sos">
+              <span class="sos-dot" aria-hidden="true"></span>
+              <div>
+                <strong>SOS sent</strong>
+                <span class="float-label">Nearest technician on the way</span>
+              </div>
+            </div>
           </div>
         </div>
-        <div class="hero-visual">
-          <img
-            class="hero-phone reveal"
-            src="assets/screens/home.png"
-            alt="Fixly home screen showing categories and popular services in Doha"
-            width="320"
-            height="650"
-          />
-        </div>
       </section>
 
-      <section class="section about" id="about">
-        <div class="section-inner">
-          <p class="eyebrow">About the app</p>
-          <h2>What Fixly is</h2>
-          <p class="section-lead">
-            Fixly is the on-demand home services app for Qatar. Choose a
-            service, book a verified local provider, and track the job from
-            request to payment in English or Arabic. Built for Doha and
-            nationwide coverage, with local support.
-          </p>
-        </div>
-      </section>
-
-      <section class="section app-showcase" id="app">
-        <div class="section-inner">
-          <p class="eyebrow">Inside the app</p>
-          <h2>Book, track, and get help when you need it.</h2>
-          <p class="section-lead">
-            From finding a provider to live tracking and emergency SOS, Fixly
-            keeps every step clear on your phone.
-          </p>
-        </div>
-        <div class="phone-rail" role="list">
-          <figure class="phone-shot reveal" role="listitem">
-            <img
-              src="assets/screens/home.png"
-              alt="Fixly home screen with service categories and popular providers"
-              width="280"
-              height="568"
-              loading="lazy"
-            />
-            <figcaption>Home</figcaption>
-          </figure>
-          <figure class="phone-shot reveal" role="listitem">
-            <img
-              src="assets/screens/service-details.png"
-              alt="Service details screen for a verified plumbing provider"
-              width="280"
-              height="568"
-              loading="lazy"
-            />
-            <figcaption>Service details</figcaption>
-          </figure>
-          <figure class="phone-shot reveal" role="listitem">
-            <img
-              src="assets/screens/tracking.png"
-              alt="Live map tracking a technician on the way"
-              width="280"
-              height="568"
-              loading="lazy"
-            />
-            <figcaption>Live tracking</figcaption>
-          </figure>
-          <figure class="phone-shot reveal" role="listitem">
-            <img
-              src="assets/screens/emergency-sos.png"
-              alt="Emergency SOS screen with quick service categories in Doha"
-              width="280"
-              height="568"
-              loading="lazy"
-            />
-            <figcaption>Emergency SOS</figcaption>
-          </figure>
-        </div>
-        <div class="section-inner overview-wrap">
-          <img
-            class="overview-shot reveal"
-            src="assets/screens/overview.png"
-            alt="Fixly customer and technician app screens side by side"
-            width="960"
-            height="540"
-            loading="lazy"
-          />
-        </div>
-      </section>
-
-      <section class="section problem" id="problem">
-        <div class="section-inner">
-          <p class="eyebrow">The problem</p>
-          <h2>Getting a home repair in Qatar shouldn’t feel like a gamble.</h2>
-          <p class="section-lead">
-            Quotes that take hours, costs that change at the door, and
-            technicians found through a WhatsApp group. Fixly replaces that
-            loop with a clear booking and an accountable provider.
-          </p>
-        </div>
-      </section>
-
-      <section class="section how" id="how">
-        <div class="section-inner">
-          <p class="eyebrow">How it works</p>
-          <h2>Four steps. Book in minutes.</h2>
-          <ol class="steps">
-            <li class="step reveal">
-              <span class="step-num">01</span>
-              <h3>Choose a service</h3>
-              <p>Pick from a clear catalogue: AC, plumbing, electrical, cleaning and more.</p>
-            </li>
-            <li class="step reveal">
-              <span class="step-num">02</span>
-              <h3>Confirm your booking</h3>
-              <p>Pick a time, confirm your address, and see who will handle the job.</p>
-            </li>
-            <li class="step reveal">
-              <span class="step-num">03</span>
-              <h3>A vetted pro arrives</h3>
-              <p>A Fixly-vetted technician arrives in your booked slot. Track live, chat in-app.</p>
-            </li>
-            <li class="step reveal">
-              <span class="step-num">04</span>
-              <h3>Pay and rate</h3>
-              <p>Pay securely after the job. Every booking is covered by the Fixly guarantee.</p>
-            </li>
-          </ol>
-        </div>
-      </section>
-
-      <section class="section services" id="services">
-        <div class="section-inner">
-          <p class="eyebrow">Services</p>
-          <h2>Built for the jobs Qatar homes need most.</h2>
-          <ul class="service-list">
+      <section class="marquee" aria-label="Services">
+        <div class="marquee-track">
+          <ul>
             <li>Air conditioning</li>
             <li>Plumbing</li>
             <li>Electrical</li>
             <li>Deep cleaning</li>
             <li>Pest control</li>
             <li>Carpentry</li>
+            <li>Locksmith</li>
+            <li>Appliances</li>
+            <li>Handyman</li>
           </ul>
+          <ul aria-hidden="true">
+            <li>Air conditioning</li>
+            <li>Plumbing</li>
+            <li>Electrical</li>
+            <li>Deep cleaning</li>
+            <li>Pest control</li>
+            <li>Carpentry</li>
+            <li>Locksmith</li>
+            <li>Appliances</li>
+            <li>Handyman</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section how" id="how">
+        <div class="section-inner">
+          <div class="section-head">
+            <p class="eyebrow">How it works</p>
+            <h2>One app for every home service, planned or urgent.</h2>
+          </div>
+          <div class="how-layout">
+            <ol class="how-steps" role="tablist" aria-label="How Fixly works">
+              <li>
+                <button class="how-step is-active" role="tab" aria-selected="true" data-screen="assets/deck/app-home.png" data-alt="Fixly home screen with service categories">
+                  <span class="how-num">1</span>
+                  <span class="how-text">
+                    <strong>Find any service</strong>
+                    <span>Every category in one place, from AC and plumbing to cleaning and pest control.</span>
+                  </span>
+                </button>
+              </li>
+              <li>
+                <button class="how-step" role="tab" aria-selected="false" data-screen="assets/deck/app-service.png" data-alt="Service details screen with price, rating and reviews">
+                  <span class="how-num">2</span>
+                  <span class="how-text">
+                    <strong>Book a verified pro</strong>
+                    <span>Price, rating and reviews upfront. Book in one step, no quotes to wait for.</span>
+                  </span>
+                </button>
+              </li>
+              <li>
+                <button class="how-step" role="tab" aria-selected="false" data-screen="assets/deck/app-tracking.png" data-alt="Live map tracking the technician with arrival time">
+                  <span class="how-num">3</span>
+                  <span class="how-text">
+                    <strong>Track them live</strong>
+                    <span>Arrival time, job status and in-app chat with your technician.</span>
+                  </span>
+                </button>
+              </li>
+              <li>
+                <button class="how-step how-step-sos" role="tab" aria-selected="false" data-screen="assets/deck/app-sos.png" data-alt="Emergency SOS screen with quick categories">
+                  <span class="how-num">4</span>
+                  <span class="how-text">
+                    <strong>SOS for emergencies</strong>
+                    <span>One tap sends the nearest available technician to your location.</span>
+                  </span>
+                </button>
+              </li>
+            </ol>
+            <div class="how-stage">
+              <div class="how-stage-bg" aria-hidden="true"></div>
+              <img
+                class="how-screen"
+                src="assets/deck/app-home.png"
+                alt="Fixly home screen with service categories"
+                width="520"
+                height="1024"
+                loading="lazy"
+              />
+            </div>
+          </div>
         </div>
       </section>
 
       <section class="section why" id="why">
         <div class="section-inner">
-          <p class="eyebrow">Why Fixly</p>
-          <h2>Transparent. Vetted. Guaranteed.</h2>
-          <div class="why-grid">
-            <article class="why-item reveal">
-              <h3>Clear booking</h3>
-              <p>
-                Unlike quote marketplaces that send your request to several
-                vendors and wait for bids, Fixly lets you book a verified
-                provider upfront with full transparency.
-              </p>
+          <div class="section-head center">
+            <p class="eyebrow">Why Fixly</p>
+            <h2>Six reasons households choose Fixly.</h2>
+          </div>
+          <div class="bento">
+            <article class="tile tile-feature reveal">
+              <div class="tile-copy">
+                <span class="icon icon-shield" aria-hidden="true"></span>
+                <h3>Verified technicians</h3>
+                <p>Every pro is ID-checked, skill-tested and approved by Fixly before going online.</p>
+              </div>
+              <img src="assets/deck/app-service.png" alt="" loading="lazy" width="520" height="1024" />
             </article>
-            <article class="why-item reveal">
-              <h3>Vetted technicians</h3>
-              <p>
-                Every technician is ID-checked, skill-tested and rated by real
-                customers. Low performers are removed.
-              </p>
+            <article class="tile tile-sos reveal">
+              <span class="icon icon-siren" aria-hidden="true"></span>
+              <h3>Emergency SOS</h3>
+              <p>One tap sends the nearest available technician to your location.</p>
             </article>
-            <article class="why-item reveal">
+            <article class="tile reveal">
+              <span class="icon icon-pin" aria-hidden="true"></span>
+              <h3>Live tracking and chat</h3>
+              <p>Follow your technician on the map, see the arrival time and message in-app.</p>
+            </article>
+            <article class="tile reveal">
+              <span class="icon icon-tag" aria-hidden="true"></span>
+              <h3>Upfront pricing</h3>
+              <p>See the price and rating before you book. No haggling, no surprise add-ons.</p>
+            </article>
+            <article class="tile reveal">
+              <span class="icon icon-wallet" aria-hidden="true"></span>
+              <h3>Flexible payment</h3>
+              <p>Pay in the app, from your wallet, or choose pay later.</p>
+            </article>
+            <article class="tile tile-dark reveal">
+              <span class="icon icon-badge" aria-hidden="true"></span>
               <h3>Fixly guarantee</h3>
-              <p>
-                We stand behind the work. If something isn’t right, we send
-                someone back, free of charge.
-              </p>
+              <p>Report a problem in one tap. If something is not right, we make it right.</p>
             </article>
           </div>
         </div>
       </section>
 
-      <section class="section download" id="coming-soon">
-        <div class="section-inner download-inner">
-          <img class="cta-logo" src="assets/logo-white.svg" alt="Fixly" width="160" height="50" />
-          <h2>Ready when your home needs fixing.</h2>
-          <p class="section-lead light">
-            Fixly is coming soon to Qatar. On-demand home services with
-            verified providers, live tracking, and support in English or Arabic.
-          </p>
-          <p class="coverage">Doha and nationwide coverage · Local support</p>
+      <section class="section technicians" id="technicians">
+        <div class="tech-glow" aria-hidden="true"></div>
+        <div class="section-inner tech-layout">
+          <div class="tech-copy">
+            <p class="eyebrow light">For technicians</p>
+            <h2>Steady work and fast payouts.</h2>
+            <p class="section-lead light">
+              Fixly gives skilled technicians a steady stream of nearby jobs
+              and a profile that grows with every good review.
+            </p>
+            <ul class="tech-list">
+              <li class="reveal">
+                <strong>Jobs come to them</strong>
+                <span>Nearby requests and SOS jobs arrive in the app, with the amount shown before they accept.</span>
+              </li>
+              <li class="reveal">
+                <strong>Fast, tracked payouts</strong>
+                <span>A wallet, pending payouts and transfers straight to their bank account.</span>
+              </li>
+              <li class="reveal">
+                <strong>Earnings at a glance</strong>
+                <span>Daily and monthly earnings, completed jobs and cancellations.</span>
+              </li>
+              <li class="reveal">
+                <strong>A reputation that pays</strong>
+                <span>Ratings and reviews build a profile that wins more work.</span>
+              </li>
+            </ul>
+          </div>
+          <div class="tech-phones">
+            <img class="tech-phone tech-phone-left" src="assets/deck/tech-stats.png" alt="Technician statistics screen with earnings chart" width="520" height="1024" loading="lazy" />
+            <img class="tech-phone tech-phone-center" src="assets/deck/tech-home.png" alt="Technician home screen with an incoming SOS job" width="520" height="1024" loading="lazy" />
+            <img class="tech-phone tech-phone-right" src="assets/deck/tech-payments.png" alt="Technician payments screen with wallet balance" width="520" height="1024" loading="lazy" />
+          </div>
         </div>
       </section>
+
     </main>
 
     <footer class="site-footer">
-      <a class="logo" href="#" aria-label="Fixly home">
-        <img src="assets/logo-lavender.svg" alt="Fixly" width="80" height="26" />
-      </a>
-      <p>Home services in Qatar · Doha</p>
-      <p class="legal">© <span id="year"></span> Fixly. All rights reserved.</p>
+      <div class="footer-inner">
+        <a class="logo" href="#top" aria-label="Fixly home">
+          <img src="assets/fixly-logo-white.png" alt="Fixly" width="62" height="36" />
+        </a>
+        <p>One app for every home fix. Doha, Qatar.</p>
+        <p class="legal">© <span id="year"></span> Fixly. All rights reserved.</p>
+      </div>
     </footer>
 
     <script src="main.js"></script>
