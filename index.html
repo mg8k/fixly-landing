@@ -120,45 +120,7 @@
             <h2>One app for every home service, planned or urgent.</h2>
           </div>
           <div class="how-layout">
-            <ol class="how-steps" role="tablist" aria-label="How Fixly works">
-              <li>
-                <button class="how-step is-active" role="tab" aria-selected="true" data-screen="assets/deck/app-home.png" data-alt="Fixly home screen with service categories">
-                  <span class="how-num">1</span>
-                  <span class="how-text">
-                    <strong>Find any service</strong>
-                    <span>Every category in one place, from AC and plumbing to cleaning and pest control.</span>
-                  </span>
-                </button>
-              </li>
-              <li>
-                <button class="how-step" role="tab" aria-selected="false" data-screen="assets/deck/app-service.png" data-alt="Service details screen with price, rating and reviews">
-                  <span class="how-num">2</span>
-                  <span class="how-text">
-                    <strong>Book a verified pro</strong>
-                    <span>Price, rating and reviews upfront. Book in one step, no quotes to wait for.</span>
-                  </span>
-                </button>
-              </li>
-              <li>
-                <button class="how-step" role="tab" aria-selected="false" data-screen="assets/deck/app-tracking.png" data-alt="Live map tracking the technician with arrival time">
-                  <span class="how-num">3</span>
-                  <span class="how-text">
-                    <strong>Track them live</strong>
-                    <span>Arrival time, job status and in-app chat with your technician.</span>
-                  </span>
-                </button>
-              </li>
-              <li>
-                <button class="how-step how-step-sos" role="tab" aria-selected="false" data-screen="assets/deck/app-sos.png" data-alt="Emergency SOS screen with quick categories">
-                  <span class="how-num">4</span>
-                  <span class="how-text">
-                    <strong>SOS for emergencies</strong>
-                    <span>One tap sends the nearest available technician to your location.</span>
-                  </span>
-                </button>
-              </li>
-            </ol>
-            <div class="how-stage">
+            <div class="how-stage" tabindex="0" aria-label="App preview. Swipe or use the steps to change screens.">
               <div class="how-stage-bg" aria-hidden="true"></div>
               <img
                 class="how-screen"
@@ -167,7 +129,91 @@
                 width="520"
                 height="1024"
                 loading="lazy"
+                draggable="false"
               />
+              <div class="how-dots" aria-hidden="true">
+                <span class="how-dot is-active"></span>
+                <span class="how-dot"></span>
+                <span class="how-dot"></span>
+                <span class="how-dot"></span>
+              </div>
+              <p class="how-swipe-hint">Swipe to explore</p>
+            </div>
+            <div class="how-controls">
+              <ol class="how-steps" role="tablist" aria-label="How Fixly works">
+                <li>
+                  <button
+                    class="how-step is-active"
+                    role="tab"
+                    aria-selected="true"
+                    data-screen="assets/deck/app-home.png"
+                    data-alt="Fixly home screen with service categories"
+                    data-title="Find any service"
+                    data-copy="Every category in one place, from AC and plumbing to cleaning and pest control."
+                  >
+                    <span class="how-num">1</span>
+                    <span class="how-text">
+                      <strong>Find any service</strong>
+                      <span>Every category in one place, from AC and plumbing to cleaning and pest control.</span>
+                    </span>
+                  </button>
+                </li>
+                <li>
+                  <button
+                    class="how-step"
+                    role="tab"
+                    aria-selected="false"
+                    data-screen="assets/deck/app-service.png"
+                    data-alt="Service details screen with price, rating and reviews"
+                    data-title="Book a verified pro"
+                    data-copy="Price, rating and reviews upfront. Book in one step, no quotes to wait for."
+                  >
+                    <span class="how-num">2</span>
+                    <span class="how-text">
+                      <strong>Book a verified pro</strong>
+                      <span>Price, rating and reviews upfront. Book in one step, no quotes to wait for.</span>
+                    </span>
+                  </button>
+                </li>
+                <li>
+                  <button
+                    class="how-step"
+                    role="tab"
+                    aria-selected="false"
+                    data-screen="assets/deck/app-tracking.png"
+                    data-alt="Live map tracking the technician with arrival time"
+                    data-title="Track them live"
+                    data-copy="Arrival time, job status and in-app chat with your technician."
+                  >
+                    <span class="how-num">3</span>
+                    <span class="how-text">
+                      <strong>Track them live</strong>
+                      <span>Arrival time, job status and in-app chat with your technician.</span>
+                    </span>
+                  </button>
+                </li>
+                <li>
+                  <button
+                    class="how-step how-step-sos"
+                    role="tab"
+                    aria-selected="false"
+                    data-screen="assets/deck/app-sos.png"
+                    data-alt="Emergency SOS screen with quick categories"
+                    data-title="SOS for emergencies"
+                    data-copy="One tap sends the nearest available technician to your location."
+                  >
+                    <span class="how-num">4</span>
+                    <span class="how-text">
+                      <strong>SOS for emergencies</strong>
+                      <span>One tap sends the nearest available technician to your location.</span>
+                    </span>
+                  </button>
+                </li>
+              </ol>
+              <div class="how-active-copy" aria-live="polite">
+                <strong class="how-active-title">Find any service</strong>
+                <p class="how-active-text">Every category in one place, from AC and plumbing to cleaning and pest control.</p>
+              </div>
             </div>
           </div>
         </div>
