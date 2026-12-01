@@ -15,7 +15,7 @@
       href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="styles.css?v=2" />
     <link rel="icon" href="assets/favicon.png" type="image/png" />
   </head>
   <body>
@@ -120,37 +120,61 @@
             <h2>One app for every home service, planned or urgent.</h2>
           </div>
           <div class="how-layout">
-            <div class="how-stage" tabindex="0" aria-label="App preview. Swipe or use the steps to change screens.">
-              <div class="how-stage-bg" aria-hidden="true"></div>
-              <img
-                class="how-screen"
-                src="assets/deck/app-home.png"
-                alt="Fixly home screen with service categories"
-                width="520"
-                height="1024"
-                loading="lazy"
-                draggable="false"
-              />
-              <div class="how-dots" aria-hidden="true">
-                <span class="how-dot is-active"></span>
-                <span class="how-dot"></span>
-                <span class="how-dot"></span>
-                <span class="how-dot"></span>
+            <div class="how-stage">
+              <div class="how-rail" id="how-rail" aria-label="App screens">
+                <div class="how-track">
+                  <figure class="how-slide is-active" data-index="0">
+                    <img
+                      src="assets/deck/app-home.png"
+                      alt="Fixly home screen with service categories"
+                      width="520"
+                      height="1024"
+                      draggable="false"
+                    />
+                  </figure>
+                  <figure class="how-slide" data-index="1">
+                    <img
+                      src="assets/deck/app-service.png"
+                      alt="Service details screen with price, rating and reviews"
+                      width="520"
+                      height="1024"
+                      loading="lazy"
+                      draggable="false"
+                    />
+                  </figure>
+                  <figure class="how-slide" data-index="2">
+                    <img
+                      src="assets/deck/app-tracking.png"
+                      alt="Live map tracking the technician with arrival time"
+                      width="520"
+                      height="1024"
+                      loading="lazy"
+                      draggable="false"
+                    />
+                  </figure>
+                  <figure class="how-slide" data-index="3">
+                    <img
+                      src="assets/deck/app-sos.png"
+                      alt="Emergency SOS screen with quick categories"
+                      width="520"
+                      height="1024"
+                      loading="lazy"
+                      draggable="false"
+                    />
+                  </figure>
+                </div>
               </div>
-              <p class="how-swipe-hint">Swipe to explore</p>
+              <div class="how-dots" role="tablist" aria-label="Step indicators">
+                <button class="how-dot is-active" type="button" aria-label="Step 1" data-index="0"></button>
+                <button class="how-dot" type="button" aria-label="Step 2" data-index="1"></button>
+                <button class="how-dot" type="button" aria-label="Step 3" data-index="2"></button>
+                <button class="how-dot" type="button" aria-label="Step 4" data-index="3"></button>
+              </div>
             </div>
             <div class="how-controls">
-              <ol class="how-steps" role="tablist" aria-label="How Fixly works">
+              <ol class="how-steps" aria-label="How Fixly works">
                 <li>
-                  <button
-                    class="how-step is-active"
-                    role="tab"
-                    aria-selected="true"
-                    data-screen="assets/deck/app-home.png"
-                    data-alt="Fixly home screen with service categories"
-                    data-title="Find any service"
-                    data-copy="Every category in one place, from AC and plumbing to cleaning and pest control."
-                  >
+                  <button class="how-step is-active" type="button" data-index="0">
                     <span class="how-num">1</span>
                     <span class="how-text">
                       <strong>Find any service</strong>
@@ -159,15 +183,7 @@
                   </button>
                 </li>
                 <li>
-                  <button
-                    class="how-step"
-                    role="tab"
-                    aria-selected="false"
-                    data-screen="assets/deck/app-service.png"
-                    data-alt="Service details screen with price, rating and reviews"
-                    data-title="Book a verified pro"
-                    data-copy="Price, rating and reviews upfront. Book in one step, no quotes to wait for."
-                  >
+                  <button class="how-step" type="button" data-index="1">
                     <span class="how-num">2</span>
                     <span class="how-text">
                       <strong>Book a verified pro</strong>
@@ -176,15 +192,7 @@
                   </button>
                 </li>
                 <li>
-                  <button
-                    class="how-step"
-                    role="tab"
-                    aria-selected="false"
-                    data-screen="assets/deck/app-tracking.png"
-                    data-alt="Live map tracking the technician with arrival time"
-                    data-title="Track them live"
-                    data-copy="Arrival time, job status and in-app chat with your technician."
-                  >
+                  <button class="how-step" type="button" data-index="2">
                     <span class="how-num">3</span>
                     <span class="how-text">
                       <strong>Track them live</strong>
@@ -193,15 +201,7 @@
                   </button>
                 </li>
                 <li>
-                  <button
-                    class="how-step how-step-sos"
-                    role="tab"
-                    aria-selected="false"
-                    data-screen="assets/deck/app-sos.png"
-                    data-alt="Emergency SOS screen with quick categories"
-                    data-title="SOS for emergencies"
-                    data-copy="One tap sends the nearest available technician to your location."
-                  >
+                  <button class="how-step how-step-sos" type="button" data-index="3">
                     <span class="how-num">4</span>
                     <span class="how-text">
                       <strong>SOS for emergencies</strong>
@@ -326,6 +326,6 @@
       </div>
     </footer>
 
-    <script src="main.js"></script>
+    <script src="main.js?v=2"></script>
   </body>
 </html>

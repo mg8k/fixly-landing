@@ -13,110 +13,110 @@ const onScroll = () => {
 onScroll();
 window.addEventListener("scroll", onScroll, { passive: true });
 
+const rail = document.getElementById("how-rail");
+const slides = Array.from(document.querySelectorAll(".how-slide"));
 const steps = Array.from(document.querySelectorAll(".how-step"));
-const screen = document.querySelector(".how-screen");
-const stage = document.querySelector(".how-stage");
 const dots = Array.from(document.querySelectorAll(".how-dot"));
 const activeTitle = document.querySelector(".how-active-title");
 const activeText = document.querySelector(".how-active-text");
-const swipeHint = document.querySelector(".how-swipe-hint");
-let currentStep = 0;
-let isSwapping = false;
+let currentIndex = 0;
+let syncing = false;
 
-const updateActiveCopy = (step) => {
-  if (activeTitle) activeTitle.textContent = step.dataset.title || "";
-  if (activeText) activeText.textContent = step.dataset.copy || "";
-};
+const stepCopy = steps.map((step) => {
+  const strong = step.querySelector("strong");
+  const span = step.querySelector(".how-text span");
+  return {
+    title: strong ? strong.textContent.trim() : "",
+    copy: span ? span.textContent.trim() : "",
+  };
+});
 
-const updateDots = (index) => {
+const setActive = (index, options = {}) => {
+  if (index < 0 || index >= slides.length) return;
+  currentIndex = index;
+
+  steps.forEach((step, i) => {
+    step.classList.toggle("is-active", i === index);
+  });
   dots.forEach((dot, i) => {
     dot.classList.toggle("is-active", i === index);
   });
-};
-
-const showStep = (step, options = {}) => {
-  if (!screen || !step) return;
-  const index = steps.indexOf(step);
-  if (index < 0) return;
-  if (!options.force && (step.classList.contains("is-active") || isSwapping)) return;
-
-  currentStep = index;
-  isSwapping = true;
-
-  steps.forEach((item) => {
-    item.classList.remove("is-active");
-    item.setAttribute("aria-selected", "false");
+  slides.forEach((slide, i) => {
+    slide.classList.toggle("is-active", i === index);
   });
-  step.classList.add("is-active");
-  step.setAttribute("aria-selected", "true");
-  updateDots(index);
-  updateActiveCopy(step);
 
-  if (options.scrollChip !== false && window.matchMedia("(max-width: 899px)").matches) {
-    step.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+  if (activeTitle) activeTitle.textContent = stepCopy[index].title;
+  if (activeText) activeText.textContent = stepCopy[index].copy;
+
+  if (options.scrollChip && steps[index]) {
+    steps[index].scrollIntoView({
+      behavior: "smooth",
+      inline: "center",
+      block: "nearest",
+    });
   }
+};
 
-  screen.classList.add("is-swapping");
+const goTo = (index) => {
+  if (!rail || !slides[index]) return;
+  syncing = true;
+  setActive(index, { scrollChip: true });
+  const left = slides[index].offsetLeft;
+  rail.scrollTo({ left, behavior: "smooth" });
   window.setTimeout(() => {
-    screen.src = step.dataset.screen;
-    screen.alt = step.dataset.alt;
-    screen.classList.remove("is-swapping");
-    isSwapping = false;
-  }, 180);
+    syncing = false;
+  }, 450);
 };
 
-const goToStep = (index) => {
-  const next = (index + steps.length) % steps.length;
-  showStep(steps[next], { force: true });
+const nearestIndex = () => {
+  if (!rail) return 0;
+  const mid = rail.scrollLeft + rail.clientWidth / 2;
+  let best = 0;
+  let bestDist = Infinity;
+  slides.forEach((slide, i) => {
+    const center = slide.offsetLeft + slide.offsetWidth / 2;
+    const dist = Math.abs(center - mid);
+    if (dist < bestDist) {
+      bestDist = dist;
+      best = i;
+    }
+  });
+  return best;
 };
 
-steps.forEach((step) => {
-  step.addEventListener("click", () => showStep(step));
-});
+if (rail && slides.length) {
+  let scrollTick = 0;
 
-steps.forEach((step) => {
-  const preload = new Image();
-  preload.src = step.dataset.screen;
-});
+  rail.addEventListener(
+    "scroll",
+    () => {
+      if (syncing) return;
+      window.cancelAnimationFrame(scrollTick);
+      scrollTick = window.requestAnimationFrame(() => {
+        const index = nearestIndex();
+        if (index !== currentIndex) {
+          setActive(index, { scrollChip: true });
+        }
+      });
+    },
+    { passive: true }
+  );
 
-if (stage && steps.length) {
-  let startX = 0;
-  let startY = 0;
-  let tracking = false;
-
-  const onPointerDown = (event) => {
-    if (event.pointerType === "mouse" && event.button !== 0) return;
-    tracking = true;
-    startX = event.clientX;
-    startY = event.clientY;
-  };
-
-  const onPointerUp = (event) => {
-    if (!tracking) return;
-    tracking = false;
-    const dx = event.clientX - startX;
-    const dy = event.clientY - startY;
-    if (Math.abs(dx) < 42 || Math.abs(dx) < Math.abs(dy)) return;
-    if (swipeHint) swipeHint.hidden = true;
-    if (dx < 0) goToStep(currentStep + 1);
-    else goToStep(currentStep - 1);
-  };
-
-  stage.addEventListener("pointerdown", onPointerDown);
-  stage.addEventListener("pointerup", onPointerUp);
-  stage.addEventListener("pointercancel", () => {
-    tracking = false;
+  steps.forEach((step) => {
+    step.addEventListener("click", () => {
+      goTo(Number(step.dataset.index));
+    });
   });
 
-  stage.addEventListener("keydown", (event) => {
-    if (event.key === "ArrowRight") {
-      event.preventDefault();
-      goToStep(currentStep + 1);
-    }
-    if (event.key === "ArrowLeft") {
-      event.preventDefault();
-      goToStep(currentStep - 1);
-    }
+  dots.forEach((dot) => {
+    dot.addEventListener("click", () => {
+      goTo(Number(dot.dataset.index));
+    });
+  });
+
+  window.addEventListener("resize", () => {
+    if (!slides[currentIndex]) return;
+    rail.scrollLeft = slides[currentIndex].offsetLeft;
   });
 }
 
