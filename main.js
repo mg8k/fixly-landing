@@ -86,6 +86,49 @@ const nearestIndex = () => {
 
 if (rail && slides.length) {
   let scrollTick = 0;
+  let touchStartX = 0;
+  let touchStartY = 0;
+  let touchLocked = "";
+
+  const unlockRail = () => {
+    touchLocked = "";
+    rail.style.overflowX = "";
+    rail.style.touchAction = "";
+  };
+
+  rail.addEventListener(
+    "touchstart",
+    (event) => {
+      const touch = event.touches[0];
+      touchStartX = touch.clientX;
+      touchStartY = touch.clientY;
+      unlockRail();
+    },
+    { passive: true }
+  );
+
+  rail.addEventListener(
+    "touchmove",
+    (event) => {
+      if (!event.touches[0] || touchLocked) return;
+      const dx = Math.abs(event.touches[0].clientX - touchStartX);
+      const dy = Math.abs(event.touches[0].clientY - touchStartY);
+      if (dx < 10 && dy < 10) return;
+      if (dy > dx) {
+        touchLocked = "y";
+        rail.style.overflowX = "hidden";
+        rail.style.touchAction = "pan-y";
+      } else {
+        touchLocked = "x";
+        rail.style.overflowX = "auto";
+        rail.style.touchAction = "pan-x";
+      }
+    },
+    { passive: true }
+  );
+
+  rail.addEventListener("touchend", unlockRail, { passive: true });
+  rail.addEventListener("touchcancel", unlockRail, { passive: true });
 
   rail.addEventListener(
     "scroll",
