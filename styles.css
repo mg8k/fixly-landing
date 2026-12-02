@@ -199,39 +199,30 @@ p {
   box-shadow: 0 0 0 2px color-mix(in srgb, var(--purple) 25%, transparent);
 }
 
-.page-about .site-header {
-  background: color-mix(in srgb, var(--white) 92%, transparent);
-  backdrop-filter: blur(16px) saturate(1.4);
-  box-shadow: 0 1px 0 color-mix(in srgb, var(--purple) 12%, transparent);
-}
-
-.page-about .logo-light {
-  opacity: 0;
-}
-
-.page-about .logo-dark {
-  opacity: 1;
-}
-
-.page-about .nav {
-  color: var(--muted);
-}
-
-.page-about .nav a:hover {
-  color: var(--purple);
-}
-
 .about-hero {
+  position: relative;
+  overflow: hidden;
   padding: 8rem var(--pad) 3rem;
-  background:
-    radial-gradient(ellipse at 90% 0%, rgba(92, 65, 120, 0.12), transparent 50%),
-    var(--paper);
+  color: var(--white);
+  background: var(--ink);
+}
+
+.about-hero .section-inner {
+  position: relative;
+}
+
+.about-hero .eyebrow {
+  color: var(--gold);
 }
 
 .about-hero h1 {
   max-width: 16ch;
-  color: var(--ink);
+  color: var(--white);
   margin-bottom: 1.25rem;
+}
+
+.about-hero .section-lead {
+  color: color-mix(in srgb, var(--white) 74%, var(--lavender));
 }
 
 .about-values {
@@ -1822,6 +1813,11 @@ p {
     padding-bottom: 5rem;
   }
 
+  .about-hero {
+    padding-top: 9rem;
+    padding-bottom: 5rem;
+  }
+
   .hero-inner {
     grid-template-columns: 1.05fr 1fr;
   }
@@ -1870,6 +1866,10 @@ p {
   }
 
   .hero {
+    padding: 6.5rem var(--pad) 2.5rem;
+  }
+
+  .about-hero {
     padding: 6.5rem var(--pad) 2.5rem;
   }
 
